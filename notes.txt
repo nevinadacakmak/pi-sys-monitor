@@ -13,9 +13,9 @@ add pi uptime+
 fix cpu calculation+
 work on json. what to display?+
 daemon and final setup+
+pi.nevinadacakmak.com+
 
 to do:
 cloudflare
-pi.nevinadacakmak.com
 
 in progress:
