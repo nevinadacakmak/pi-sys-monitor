@@ -8,7 +8,8 @@
 
 #define MAXFREQ_PATH "/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq"
 #define TEMP_PATH    "/sys/class/thermal/thermal_zone0/temp"
-#define MC_CMD       "docker ps --filter name=skyfactory --format '{{.Status}}' 2>/dev/null"
+#define MC_NAME      "mc2"   /* matches any container whose name contains this */
+#define MC_CMD       "docker ps --filter name=" MC_NAME " --format '{{.Status}}' 2>/dev/null"
 
 /* CPU snapshot from the previous call. Usage is the difference between two
  * snapshots, so we keep the old one here instead of sleeping between reads. */
