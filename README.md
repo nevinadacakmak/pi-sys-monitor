@@ -129,13 +129,13 @@ On startup, `sysmon`:
 
 ## Hosting
 
-The Pi is behind a home router (Bell fiber, XGS-PON). Port forwarding on the router sends ports 80 and 443 to the Pi. Caddy on the Pi handles HTTPS termination and TLS certificates automatically via Let's Encrypt.
+The Pi sits behind a home router that forwards web traffic to it. Caddy on the Pi handles HTTPS termination and TLS certificates automatically via Let's Encrypt.
 
 ```
 Browser → pi.nevinadacakmak.com → router (port forward) → Pi:443 → Caddy → 127.0.0.1:8080 → sysmon
 ```
 
-Only ports 80 and 443 are forwarded. Caddy serves the dashboard from static files and proxies only `/metrics` to `sysmon`. The dashboard and the API share one origin, so no CORS header is sent.
+Caddy serves the dashboard from static files and proxies only `/metrics` to `sysmon`. The dashboard and the API share one origin, so no CORS header is sent.
 
 ## Hardening
 
@@ -148,7 +148,7 @@ Only ports 80 and 443 are forwarded. Caddy serves the dashboard from static file
 - **Clean logs.** Only method and path are logged, with non-printable characters replaced. Headers and cookies are never logged.
 - **Less information out.** Docker's status text is reduced to `running` / `stopped` / `unknown`.
 
-Known limitations: the server is single-threaded (a silent local client can hold it for up to 2 s), the user running `sysmon` needs access to Docker for the Minecraft check (Docker group access is effectively root), and the endpoint has no authentication.
+Known limitations: the server is single-threaded (a silent local client can hold it for up to 2 s) and the endpoint has no authentication.
 
 ## Status
 
